@@ -58,8 +58,9 @@ class Admin_auth_controller extends CI_Controller {
     }
 
     public function logout(){
-        $session_data = array('id', 'username', 'full_name', 'admin_login');
-        $this->session->unset_userdata($session_data);
+        //$session_data = array('id', 'username', 'full_name', 'admin_login');
+        //$this->session->unset_userdata($session_data);
+        $this->session->sess_destroy();
         $this->session->set_flashdata('message', 'Anda Berhasil Logout!');
         redirect('admin/login');
     }
