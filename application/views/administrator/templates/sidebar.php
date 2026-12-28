@@ -49,15 +49,36 @@
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="<?= base_url('admin/Ongkir2422500013') ?>" class="nav-link <?= ($this->uri->segment(2) == 'Ongkir2422500013') ? 'active' : '' ?>">
-                              <i class="far fa-circle nav-icon"></i>
-                              <p>Ongkir</p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
                             <a href="<?= base_url('admin/produk') ?>" class="nav-link <?= ($this->uri->segment(2) == 'produk') ? 'active' : '' ?>">
                               <i class="far fa-circle nav-icon"></i>
                               <p>Produk</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="<?= base_url('admin/pesanan') ?>" class="nav-link <?= ($this->uri->segment(2) == 'pesanan') ? 'active' : '' ?>">
+                              <i class="far fa-circle nav-icon"></i>
+                              <p>Pesanan</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="<?= base_url('admin/laporan') ?>" class="nav-link <?= ($this->uri->segment(2) == 'laporan') ? 'active' : '' ?>">
+                              <i class="far fa-circle nav-icon"></i>
+                              <p>Laporan</p>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="nav-item menu-open">
+                    <a href="#" class="nav-link">
+                      <p>&nbsp;UTS
+                        <i class="right fas fa-angle-left"></i>
+                      </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a href="<?= base_url('admin/Ongkir2422500013') ?>" class="nav-link <?= ($this->uri->segment(2) == 'Ongkir2422500013') ? 'active' : '' ?>">
+                              <i class="far fa-circle nav-icon"></i>
+                              <p>Ongkir</p>
                             </a>
                         </li>
                     </ul>

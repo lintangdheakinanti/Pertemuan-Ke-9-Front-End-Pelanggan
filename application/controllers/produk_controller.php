@@ -1,18 +1,16 @@
 <?php
 defined('BASEPATH') or exit('No direct script access allowed');
 
-class Produk_controller extends CI_Controller
-{
-    public function __construct()
-    {
+class Produk_controller extends CI_Controller {
+
+    public function __construct() {
         parent::__construct();
         $this->load->model('produk_model');
         $this->load->model('produk_kategori_model');
         $this->load->model('produk_gambar_model');
     }
 
-    public function detail($id = 0)
-    {
+    public function detail($id = 0) {
         if ($id == 0) {
             redirect('/');
             die;

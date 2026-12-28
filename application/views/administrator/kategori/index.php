@@ -61,11 +61,11 @@
 											<td><?= $kategori['deskripsi'] ?></td>
 											<td class="text-center">
 											   <a href="<?= base_url('admin/kategori/ubah/') ?><?= $kategori['id_kategori'] ?>">
-											        <span class="badge bg-success"><i class="fas fa-edit"></i> Ubah</span>
+											      <span class="badge bg-success"><i class="fas fa-edit"></i> Ubah</span>
 											   </a>
 											   &nbsp;&nbsp;
 											   <a href="<?= base_url('admin/kategori/hapus/') ?><?= $kategori['id_kategori'] ?>" onclick="return confirm('Yakin ingin menghapus data ini?')">
-											        <span class="badge bg-danger"><i class="fas fa-trash"></i> Hapus</span>
+											      <span class="badge bg-danger"><i class="fas fa-trash"></i> Hapus</span>
 											   </a>
 											</td>
 										</tr>

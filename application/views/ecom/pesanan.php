@@ -1,28 +1,28 @@
 <style>
-.order-card {
-    background-color: #f5f6f8;
-    border: 0.5px solid #c7cbcf;
-    border-radius: 6px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-}
+    .order-card {
+        background-color: #f5f6f8;
+        border: 0.5px solid #c7cbcf;
+        border-radius: 6px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
 
-.product-img {
-    width: 60px;
-    height: auto;
-}
+    .product-img {
+        width: 60px;
+        height: auto;
+    }
 
-.qty-control {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-}
+    .qty-control {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
 
-.qty-btn {
-    width: 30px;
-    height: 30px;
-    text-align: center;
-    padding: 0;
-}
+    .qty-btn {
+        width: 30px;
+        height: 30px;
+        text-align: center;
+        padding: 0;
+    }
 </style>
 
 <div class="container mb-3 mt-4">
@@ -81,13 +81,39 @@
                 <div>
                     <small class="text-muted d-block">Total Pesanan</small>
                     <h5 class="text-primary fw-bold mb-0">
-                        Rp <?= number_format(isset($order['total_tampil']) ? $order['total_tampil'] : 0, 0, ',', '.') ?>
+                        Rp <?php echo number_format(isset($order['total_tampil']) ? $order['total_tampil'] : 0, 0, ',', '.'); ?>
                     </h5>
+                    <div class="mt-2" style="line-height: 1.25;">
+                        <?php $pengiriman = isset($order['pengiriman']) ? $order['pengiriman'] : array(); ?>
+                        <?php if (isset($order['status_pembayaran']) && $order['status_pembayaran'] === 'Bayar') : ?>
+                            <?php if (!empty($pengiriman)) : ?>
+                                <small class="text-muted">Pengiriman:</small>
+                                <span class="badge bg-info text-light">
+                                    <?php echo htmlspecialchars(isset($pengiriman['ekspedisi']) ? $pengiriman['ekspedisi'] : '-'); ?> - <?php echo htmlspecialchars(isset($pengiriman['no_resi']) ? $pengiriman['no_resi'] : '-'); ?>
+                                </span>
+                                <small class="text-muted">
+                                    (<?php echo htmlspecialchars(isset($pengiriman['tanggal_kirim']) ? $pengiriman['tanggal_kirim'] : '-'); ?>)
+                                </small>
+                            <?php else : ?>
+                                <small class="text-muted">Sudah bayar, menunggu pengiriman.</small>
+                            <?php endif; ?>
+                        <?php else : ?>
+                            <small class="text-muted">Status kirim muncul setelah bayar.</small>
+                        <?php endif; ?>
+                    </div>
                 </div>
                 <div>
-                    <button type="button" class="btn btn-secondary btn-sm disabled">
-                        <i class="far fa-check-circle"></i> Sudah Bayar
-                    </button>
+                    <?php if (isset($order['status_pembayaran']) && $order['status_pembayaran'] === 'Bayar') : ?>
+                        <button type="button" class="btn btn-secondary btn-sm" disabled>
+                            <i class="fas fa-check-circle"></i>
+                            Sudah Dibayar
+                        </button>
+                    <?php else : ?>
+                        <a href="<?php echo base_url('pembayaran/' . (isset($order['id_pesanan']) ? $order['id_pesanan'] : '')); ?>" class="btn btn-success btn-sm">
+                            <i class="fas fa-money-bill-wave"></i>
+                            Bayar Pesanan
+                        </a>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>

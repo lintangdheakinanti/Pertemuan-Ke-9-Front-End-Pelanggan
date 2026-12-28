@@ -11,6 +11,8 @@ class Pesanan_controller extends CI_Controller {
         $this->load->model('produk_gambar_model');
         $this->load->model('pesanan_model');
         $this->load->model('pesanan_produk_model');
+        $this->load->model('pembayaran_model');
+        $this->load->model('pengiriman_model'); 
         if (!$this->session->has_userdata('pelanggan_login')) {
             redirect('login');
             die;
@@ -60,6 +62,7 @@ class Pesanan_controller extends CI_Controller {
 
         // cek apakah ada pesanan yang sudah dibuat oleh pelanggan tersebut
         $pesanan = $this->pesanan_model->get_by_pelanggan($pelanggan_id);
+
         if (!$pesanan) {
             $this->session->set_flashdata('message', '<div class="alert alert-info">Anda Belum Memiliki Pesanan</div>');
             redirect('keranjang');
@@ -92,9 +95,12 @@ class Pesanan_controller extends CI_Controller {
                 }
             }
 
+            $pembayaran = $this->pembayaran_model->get_by_pesanan($id_pesanan);
             $item['produk'] = $produk_data;
             $item['jumlah_jenis_produk'] = count($produk_data);
             $item['total_tampil'] = !empty($item['total_pesanan']) ? $item['total_pesanan'] : $total_per_pesanan;
+            $item['status_pembayaran'] = $pembayaran ? $pembayaran['status'] : null;
+            $item['pengiriman'] = $this->pengiriman_model->get_by_pesanan($item['id_pesanan']);
             $data['pesanan'][] = $item;
         }
 
